@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Habit Tracker</title>
+
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+       
+        <section class="tracker">
+            <h1>🌱 Habit Tracker</h1>
+
+            <form id="habit-form">
+                <input type="text" id="habit-input" placeholder="Enter your habit">
+                <button type="submit">Add</button>
+            </form>
+
+            <div class="filters">
+                <button data-filter="all">All</button>
+                <button data-filter="completed">Completed</button>
+                <button data-filter="pending">Pending</button>
+            </div>
+
+            <ul id="habit-list"></ul>
+            <label for="datePicker">📅 Select Date</label>
+<input type="date" id="datePicker">
+
+        </section>
+
+      
+        <section class="analysis">
+            <h2>📊 Habit Analysis</h2>
+            <canvas id="habitChart" width="350" height="200"></canvas>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>

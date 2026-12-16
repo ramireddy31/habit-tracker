@@ -9,9 +9,16 @@ const canvas = document.getElementById("habitChart");
 const ctx = canvas.getContext("2d");
 
 
-const today = new Date().toISOString().split("T")[0];
+// Use the local date: toISOString() is UTC and can be a day off.
+const now = new Date();
+const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")
+].join("-");
 datePicker.value = today;
 let selectedDate = today;
+let currentFilter = "all";
 
 
 let habitsByDate = JSON.parse(localStorage.getItem("habitsByDate")) || {};
@@ -22,14 +29,14 @@ function getHabits() {
 }
 
 
-function renderHabits(filter = "all") {
+function renderHabits() {
     const habits = getHabits();
     list.innerHTML = "";
 
     habits
         .filter(habit => {
-            if (filter === "completed") return habit.completed;
-            if (filter === "pending") return !habit.completed;
+            if (currentFilter === "completed") return habit.completed;
+            if (currentFilter === "pending") return !habit.completed;
             return true;
         })
         .forEach(habit => {
@@ -37,13 +44,15 @@ function renderHabits(filter = "all") {
             if (habit.completed) li.classList.add("completed");
 
             li.innerHTML = `
-                <span>${habit.name}</span>
+                <span></span>
                 <div>
                     <button class="toggle" data-id="${habit.id}">✔</button>
                     <button class="delete" data-id="${habit.id}">✖</button>
                 </div>
             `;
 
+            // textContent so a habit name is never parsed as HTML.
+            li.querySelector("span").textContent = habit.name;
             list.appendChild(li);
         });
 
@@ -97,7 +106,8 @@ list.addEventListener("click", e => {
 
 filterButtons.forEach(button => {
     button.addEventListener("click", () => {
-        renderHabits(button.dataset.filter);
+        currentFilter = button.dataset.filter;
+        renderHabits();
     });
 });
 
